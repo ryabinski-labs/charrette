@@ -22,7 +22,11 @@ const FLOORS: { name: string; floor: string; advisory: string }[] = [
   // are what an advisory scan sees, and a later transport change would make
   // them reachable.
   { name: "zod", floor: "4.6.6", advisory: "GHSA-mrhx-c7xc-m3w5" },
-  { name: "hono", floor: "4.13.11", advisory: "GHSA-5r4p-p66f-jhc7" },
+  { name: "hono", floor: "4.13.16", advisory: "GHSA-46wx-v44x-9hh2 + four more" },
+  // The SDK installs the Hono Node adapter beside Hono itself.
+  { name: "@hono/node-server", floor: "2.1.6", advisory: "GHSA-jpvv-r467-5p4w, GHSA-qv5m-9pm6-hqp3" },
+  { name: "cross-spawn", floor: "7.1.1", advisory: "GHSA-ghv9-86vm-4v8m + two more" },
+  { name: "qs", floor: "6.16.1", advisory: "GHSA-6pq8-jhm2-2vcw" },
   { name: "ip-address", floor: "10.7.4", advisory: "GHSA-rxp7-6hxx-x8q5 + four earlier" },
   { name: "proxy-addr", floor: "2.0.8", advisory: "GHSA-jqcg-44mw-7w3h" },
   { name: "body-parser", floor: "2.4.0", advisory: "GHSA-27r3-jxmh-p828" },
@@ -33,6 +37,8 @@ const FLOORS: { name: string; floor: string; advisory: string }[] = [
   { name: "vitest", floor: "4.1.12", advisory: "lockstep with @vitest/mocker" },
   { name: "@vitest/mocker", floor: "4.1.12", advisory: "GHSA-xp26-3454-mjgp" },
   { name: "happy-dom", floor: "21.0.4", advisory: "GHSA-834v-8h66-3h79" },
+  // happy-dom's WebSocket, not one Charrette opens. Patch-only, dev-only.
+  { name: "ws", floor: "8.23.0", advisory: "GHSA-37g9-w4hg-h9qr" },
   { name: "source-map-js", floor: "1.2.2", advisory: "GHSA-68fv-2mgg-jv7q" },
   { name: "nanoid", floor: "3.3.18", advisory: "GHSA-2v37-7h3g-55p8" },
 ];
@@ -73,6 +79,9 @@ describe("security floors in pnpm-lock.yaml", () => {
     // Guards the parser above: a change to pnpm's lockfile layout should fail
     // here with a clear message rather than making every floor vacuously pass.
     expect(versionsOf("vite").length).toBeGreaterThan(0);
+    // Scoped packages are quoted and carry a peer suffix; both must parse.
+    expect(versionsOf("@hono/node-server").length).toBeGreaterThan(0);
     expect(lockfile).toMatch(/^  vite@\d+\.\d+\.\d+(?:\([^\n]*\))?:$/m);
+    expect(lockfile).toMatch(/^  '@hono\/node-server@\d+\.\d+\.\d+(?:\([^\n]*\))?':$/m);
   });
 });

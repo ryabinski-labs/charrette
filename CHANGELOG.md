@@ -48,6 +48,15 @@ on. Before then, minor versions may break things.
 
 ### Security
 
+- **All eleven open Dependabot alerts are closed**, plus the auto-dismissed
+  `ws` advisory whose vulnerable copy was still installed and a third
+  `cross-spawn` advisory `pnpm audit` had already picked up — thirteen
+  advisories in all, and `pnpm audit` now reports none. Overrides lift `hono`
+  to 4.13.16 (five advisories), `@hono/node-server` to 2.1.6 (three, including
+  the second `serveStatic` path decode), `cross-spawn` to 7.1.2 (three,
+  including the critical batch-file command injection), `qs` to 6.16.2 and
+  `ws` to 8.23.1. The lockfile floor test names each new floor and advisory,
+  and now covers the scoped-name parser the Hono adapter exercises.
 - **Demo files are served masked and inert.** The new read-only routes use the
   dashboard's token and origin checks, stay inside the stop directory through
   symlinks, and mask credentials on the server for view, new tab and download
