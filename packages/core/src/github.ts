@@ -194,7 +194,9 @@ export class GitHubAdapter {
       .catch(() => []);
     return items
       .filter((c) => !(c.body ?? "").includes(CHARRETTE_COMMENT_MARKER))
-      .map((c) => ({ id: c.id, author: c.user?.login ?? "someone", body: (c.body ?? "").trim() }))
+      // octokit's types widened REST ids to `number | bigint`; the JSON GitHub
+      // actually sends is a plain number, so narrow it back for the callers.
+      .map((c) => ({ id: Number(c.id), author: c.user?.login ?? "someone", body: (c.body ?? "").trim() }))
       .filter((c) => c.body.length > 0);
   }
 
