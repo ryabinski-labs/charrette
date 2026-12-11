@@ -37,6 +37,13 @@ import path from "node:path";
  * the default for every current model. `claude-opus-5` defaults to 64k and
  * allows 128k, so a planner that asks gets twice the plan per message.
  *
+ * 0.3.339 moved that registry out of readable text altogether: the native
+ * binary carries it compiled, and neither the bundle nor a text scan of the
+ * binary finds it. The reader therefore has no opinion on that version and
+ * later, which is why the SDK stays at 0.3.333 until this can read the new
+ * shape. The installed-SDK tests are what make that silence visible instead of
+ * letting the warning disappear quietly.
+ *
  * ## Why this warns rather than refuses to start
  *
  * The charrette already survives the clamp — planning is split in two precisely so
